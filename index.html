@@ -141,11 +141,28 @@
             animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
 
-        /* Waktu jeda kemunculan per elemen */
+        /* Waktu jeda kemunculan per elemen (Diupdate) */
         .delay-1 { animation-delay: 0.2s; }
         .delay-2 { animation-delay: 0.5s; }
         .delay-3 { animation-delay: 0.8s; }
         .delay-4 { animation-delay: 1.1s; }
+        .delay-5 { animation-delay: 1.4s; } /* Tambahan delay baru */
+
+        /* CSS KHUSUS FOTO PROFIL */
+        .profile-img-container {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-yellow);
+            box-shadow: 0 0 25px rgba(245, 179, 1, 0.3); /* Efek nyala di pinggiran foto */
+        }
 
         /* Responsive untuk layar HP */
         @media (max-width: 768px) {
@@ -154,6 +171,7 @@
             p.description { font-size: 1rem; padding: 0 15px; }
             .btn-group { flex-direction: column; gap: 15px; width: 100%; padding: 0 20px;}
             .bg-glow { width: 80vw; height: 80vw; }
+            .profile-img { width: 120px; height: 120px; } /* Foto agak kecil di HP */
         }
     </style>
 </head>
@@ -163,23 +181,30 @@
     <div class="bg-glow"></div>
 
     <div class="container">
-        <!-- Elemen 1 (Muncul pertama) -->
-        <h2 class="subtitle animate-item delay-1">Selamat Datang</h2>
         
-        <!-- Elemen 2 (Muncul kedua) -->
-        <h1 class="title animate-item delay-2">Rahmat Fatih<br>Alkiromi</h1>
+        <!-- Elemen 1 (Foto Profil) -->
+        <div class="profile-img-container animate-item delay-1">
+            <!-- Ganti src di bawah ini dengan link foto lo atau path ke assets/img/ -->
+            <img src="https://placehold.co/400x400/1a1a1a/f5b301?text=Fatih" alt="Rahmat Fatih Alkiromi" class="profile-img">
+        </div>
+
+        <!-- Elemen 2 -->
+        <h2 class="subtitle animate-item delay-2">Selamat Datang</h2>
         
-        <!-- Elemen 3 (Muncul ketiga) -->
-        <p class="description animate-item delay-3">
+        <!-- Elemen 3 -->
+        <h1 class="title animate-item delay-3">Rahmat Fatih<br>Alkiromi</h1>
+        
+        <!-- Elemen 4 -->
+        <p class="description animate-item delay-4">
             Mahasiswa Kedokteran dan <i>Tech Enthusiast</i>. Menyatukan presisi ilmu medis dengan efisiensi rekayasa perangkat lunak.
         </p>
         
-        <!-- Elemen 4 (Tombol, muncul terakhir) -->
-        <div class="btn-group animate-item delay-4">
-            <!-- Tombol tembus ke Web CV -->
-            <a href="https://itsme.alkiromi.my.id" class="btn btn-primary">Lihat Profil & CV</a>
-            <!-- Tombol tembus ke Bot AI (opsional) -->
+        <!-- Elemen 5 (Tombol-tombol) -->
+        <div class="btn-group animate-item delay-5">
+            <a href="https://alkiromi.my.id" class="btn btn-primary">Lihat Profil & CV</a>
             <a href="https://tutorial.alkiromi.my.id" class="btn btn-outline">Coba Bot Medis</a>
+            <!-- TOMBOL BARU -->
+            <a href="https://instagram.com/nama_ig_lo" target="_blank" class="btn btn-outline">Instagram</a>
         </div>
     </div>
 
